@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mac Clash Verge 使用教程｜macOS 下载、订阅导入与系统代理设置-边界云加速器</title>
+  <meta name="description" content="macOS Clash Verge 中文教程：从 Mac 客户端下载、安装，到登录边界云后台、复制 Clash Meta 订阅、导入配置、选择节点、规则模式和系统代理设置。">
+  <meta name="keywords" content="Mac Clash教程,macOS Clash Verge,Clash Verge Mac下载,Clash Verge Mac教程,Mac导入订阅,Mac系统代理,Clash Meta订阅,Clash Verge节点选择,边界云加速器,LVPN">
+  <link rel="canonical" href="https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-verge-macos.html">
+  <meta property="og:title" content="Mac Clash Verge 使用教程｜下载、订阅导入与系统代理设置">
+  <meta property="og:description" content="面向新手的 macOS Clash Verge 完整图文教程。">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="./assets/brand/lvpn-globe-transparent.png">
+  <link rel="stylesheet" href="./assets/ios.css">
+  <style>
+    .mac-hero{min-height:560px;grid-template-columns:1fr 1fr;gap:54px}.mac-hero h1{font-size:clamp(44px,5vw,68px);line-height:1.02;letter-spacing:-.055em}.mac-hero h1 span,.mac-hero h1 em{display:block}.mac-hero h1 em{margin-top:10px;font-size:.78em;line-height:1.08}.mac-preview{margin:0;overflow:hidden;border:1px solid #c9dff2;border-radius:22px;background:#fff;box-shadow:0 28px 65px rgba(26,72,120,.13)}.mac-preview img,.mac-step-shot>img{width:100%;display:block}.mac-step-shot>img{object-fit:contain;background:#eef6fd}.mac-step-shot figcaption{font-size:11px}.mac-download{min-height:360px;padding:38px;display:grid;align-content:center;background:linear-gradient(135deg,#edf7ff,#fff)}.mac-download span{color:#0879f9;font:10px ui-monospace,monospace;letter-spacing:.13em}.mac-download h4{margin:12px 0 5px;color:#071c3c;font-size:30px}.mac-download p{margin:0 0 24px;color:#65778c}.mac-download div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mac-download b{padding:18px;border:1px solid #c6def5;border-radius:12px;background:#fff}.mac-download small{display:block;color:#718399;font-weight:400}.mac-download a{margin-top:14px;padding:14px;border-radius:10px;background:#0879f9;color:#fff;text-align:center;font-weight:700}@media(max-width:900px){.mac-hero{grid-template-columns:1fr}.mac-hero h1{font-size:clamp(43px,10vw,62px)}}@media(max-width:700px){.mac-download div{grid-template-columns:1fr 1fr}.mac-hero h1{font-size:44px}}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"macOS Clash Verge 下载、订阅导入与连接教程","description":"在 Mac 上安装 Clash Verge、导入边界云订阅并开启系统代理。","totalTime":"PT10M","step":[{"@type":"HowToStep","name":"下载 Mac 客户端"},{"@type":"HowToStep","name":"安装并打开"},{"@type":"HowToStep","name":"登录边界云后台"},{"@type":"HowToStep","name":"复制 Clash Meta 订阅"},{"@type":"HowToStep","name":"导入订阅"},{"@type":"HowToStep","name":"选择节点"},{"@type":"HowToStep","name":"开启系统代理"},{"@type":"HowToStep","name":"检查设置"}]}</script>
+</head>
+<body>
+  <header class="ios-header">
+    <a class="ios-brand" href="./index.html" aria-label="边界云教程首页"><span class="ios-brand-mark"><img src="./assets/brand/lvpn-globe-transparent.png" alt=""></span><span class="ios-brand-copy"><strong>边界云</strong><small>LVPN GUIDE</small></span></a>
+    <nav><a href="./windows-clash.html">Windows</a><a href="./clash-verge-macos.html">Mac</a><a href="./shadowrocket-ios.html">iPhone</a><a href="./clash-android.html">Android</a><a class="ios-nav-cta" href="https://www.lvpn.cc/plans">查看套餐</a></nav>
+  </header>
+  <main>
+    <section class="ios-hero mac-hero">
+      <div class="ios-hero-copy">
+        <span class="ios-pill">macOS · CLASH VERGE · 新手教程</span>
+        <h1><span>Mac Clash Verge</span><em>完整使用教程</em></h1>
+        <p>从下载、安装、获取订阅，到导入配置、选择节点和开启系统代理，八个步骤完成 Mac 首次连接。</p>
+        <div class="ios-actions"><a class="ios-button primary" href="#steps">开始教程 →</a><a class="ios-button" href="https://www.lvpn.cc/downloads">下载 Mac 客户端</a></div>
+      </div>
+      <figure class="mac-preview"><img src="./assets/tutorial/mac-home-privacy-safe.png" alt="Mac Clash Verge 首页"></figure>
+    </section>
+
+    <section class="domain-bar"><span class="domain-shield">✓</span><div><strong>边界云仅有两个官方网站</strong><p>请核对浏览器地址栏，不要在相似域名中输入账号、密码或订阅链接。</p></div><a href="https://www.bianjiecloud.com/">www.bianjiecloud.com</a><a href="https://www.lvpn.cc/">www.lvpn.cc</a></section>
+
+    <section class="ios-section" id="steps">
+      <div class="ios-heading"><div><span class="ios-kicker">MAC QUICK START</span><h2>从下载到连接成功</h2></div><p>按钮名称可能随版本更新略有变化，但下载、订阅、代理、规则和系统代理的操作逻辑一致。</p></div>
+
+      <article class="ios-step"><div class="step-copy"><span>步骤 01 · DOWNLOAD</span><h3>下载 macOS 客户端</h3><ol><li>用 Safari 打开边界云下载中心。</li><li>找到 macOS / Clash Verge 客户端。</li><li>苹果芯片选择 Apple Silicon；Intel Mac 选择 Intel。</li><li>下载当前稳定版本。</li></ol><div class="warning">不要安装论坛、网盘或聊天群提供的“增强版、破解版”。</div></div><figure class="ios-shot"><div class="shot-label">下载页面示意</div><div class="mac-download"><span>MACOS CLIENT</span><h4>Clash Verge for Mac</h4><p>选择与你的 Mac 芯片匹配的安装包</p><div><b>Apple Silicon<small>M1 / M2 / M3 / M4</small></b><b>Intel<small>较早期 Intel Mac</small></b></div><a href="https://www.lvpn.cc/downloads">下载 macOS 客户端</a></div><figcaption>点击苹果菜单 → 关于本机，可以查看芯片类型。</figcaption></figure></article>
+
+      <article class="ios-step reverse"><div class="step-copy"><span>步骤 02 · INSTALL</span><h3>安装并允许首次打开</h3><ol><li>打开下载的 DMG 文件。</li><li>把 Clash Verge 拖入“应用程序”。</li><li>从“应用程序”文件夹启动。</li><li>若系统阻止，前往“隐私与安全性”确认打开。</li></ol><div class="tip">只在确认文件来自可信下载页面后，才允许 macOS 打开。</div></div><figure class="ios-shot"><div class="shot-label">macOS 安装流程示意</div><div class="system-dialog"><div class="dialog-box"><b>将 Clash Verge 移到“应用程序”</b><p>安装完成后从启动台或“应用程序”文件夹打开。</p><div><span>取消</span><strong>继续</strong></div></div></div><figcaption>不要关闭 Gatekeeper，也不要执行来源不明的终端命令。</figcaption></figure></article>
+
+      <article class="ios-step"><div class="step-copy"><span>步骤 03 · ACCOUNT</span><h3>登录边界云后台</h3><ol><li>打开两个官方域名之一。</li><li>登录自己的边界云账号。</li><li>确认套餐状态为“生效中”。</li><li>进入当前订阅详情。</li></ol><div class="warning">账号、订单、到期时间、订阅链接和二维码都属于隐私信息。</div></div><figure class="ios-shot real"><div class="shot-label">用户中心</div><img src="./assets/tutorial/01-account-redacted.png" alt="边界云用户中心"><figcaption>套餐有效后进入详情，准备复制 Clash Meta 订阅。</figcaption></figure></article>
+
+      <article class="ios-step reverse"><div class="step-copy"><span>步骤 04 · SUBSCRIPTION</span><h3>复制 Clash Meta 订阅</h3><ol><li>在订阅详情选择 Clash Meta。</li><li>点击“复制”获取订阅地址。</li><li>不要手动修改链接内容。</li><li>复制后立即回到 Clash Verge。</li></ol><div class="warning">订阅链接和二维码相当于连接密码，不能公开分享。</div></div><figure class="ios-shot real"><div class="shot-label">订阅详情</div><img src="./assets/tutorial/02-subscription-url-redacted.png" alt="边界云订阅详情页面"><figcaption>选择 Clash Meta，点击“复制”获取订阅链接。</figcaption></figure></article>
+
+      <article class="ios-step"><div class="step-copy"><span>步骤 05 · IMPORT</span><h3>在“订阅”页导入</h3><ol><li>点击左侧“订阅”。</li><li>把链接粘贴到顶部输入框。</li><li>点击“导入”。</li><li>出现订阅卡片后点击刷新。</li></ol><p class="muted">订阅名称和状态出现，表示配置已成功下载。</p></div><figure class="ios-shot mac-step-shot"><div class="shot-label">订阅导入</div><img src="./assets/tutorial/mac-subscription-privacy-safe.png" alt="Mac Clash Verge 订阅导入页面"><figcaption>粘贴订阅链接，点击“导入”，然后刷新订阅。</figcaption></figure></article>
+
+      <article class="ios-step reverse"><div class="step-copy"><span>步骤 06 · PROXY</span><h3>测速并选择节点</h3><ol><li>点击左侧“代理”。</li><li>运行延迟测试。</li><li>选择“自动选择”或响应较快的节点。</li><li>顶部模式保持“规则”。</li></ol><div class="tip">延迟只供参考；访问较慢时可切换另一个节点重新测试。</div></div><figure class="ios-shot mac-step-shot"><div class="shot-label">节点选择</div><img src="./assets/tutorial/mac-proxy-privacy-safe.png" alt="Mac Clash Verge 节点选择页面"><figcaption>运行延迟测试后，选择自动或响应较快的节点。</figcaption></figure></article>
+
+      <article class="ios-step"><div class="step-copy"><span>步骤 07 · CONNECT</span><h3>开启系统代理</h3><ol><li>返回左侧“首页”。</li><li>确认当前节点已经选中。</li><li>代理模式选择“规则”。</li><li>打开“系统代理”开关。</li></ol><div class="success"><span>✓</span><div><strong>开始验证</strong><small>打开网页，观察客户端上传和下载曲线是否变化。</small></div></div></div><figure class="ios-shot mac-step-shot"><div class="shot-label">开启连接</div><img src="./assets/tutorial/mac-home-privacy-safe.png" alt="Mac Clash Verge 首页与系统代理开关"><figcaption>日常使用建议选择“规则”并开启系统代理。</figcaption></figure></article>
+
+      <article class="ios-step reverse"><div class="step-copy"><span>步骤 08 · SETTINGS</span><h3>检查 Mac 设置</h3><ol><li>点击左侧“设置”。</li><li>确认“系统代理”保持开启。</li><li>新手暂时不要开启虚拟网卡模式。</li><li>端口、内核和高级设置保持默认。</li></ol><p class="muted">只有特定应用无法联网且你清楚设置影响时，才考虑虚拟网卡模式。</p></div><figure class="ios-shot mac-step-shot"><div class="shot-label">系统设置</div><img src="./assets/tutorial/mac-settings-privacy-safe.png" alt="Mac Clash Verge 设置页面"><figcaption>保持系统代理开启，其余高级设置使用默认值。</figcaption></figure></article>
+    </section>
+
+    <section class="ios-section faq"><div><span class="ios-kicker">FAQ</span><h2>Mac 常见问题</h2><p>处理无法打开、导入失败和开启后无法联网。</p></div><div>
+      <details><summary>提示“无法验证开发者”怎么办？<i>＋</i></summary><p>先确认安装包来自可信下载中心，再打开“系统设置 → 隐私与安全性”，在对应提示旁确认打开。不要关闭系统整体安全机制。</p></details>
+      <details><summary>导入后没有节点怎么办？<i>＋</i></summary><p>检查套餐状态、流量和有效期，重新复制 Clash Meta 订阅，再回到“订阅”页执行刷新。</p></details>
+      <details><summary>开启系统代理后无法上网怎么办？<i>＋</i></summary><p>切换其他节点，确认模式为“规则”，刷新订阅；仍不正常时先关闭系统代理恢复本地网络。</p></details>
+      <details><summary>需要开启虚拟网卡模式吗？<i>＋</i></summary><p>普通浏览器和常见软件通常只需系统代理。新手不建议同时开启系统代理和虚拟网卡模式。</p></details>
+    </div></section>
+  </main>
+  <footer class="ios-footer"><a class="ios-brand footer-brand-lockup" href="./index.html"><span class="ios-brand-mark"><img src="./assets/brand/lvpn-globe-transparent.png" alt=""></span><span class="ios-brand-copy"><strong>边界云</strong><small>LVPN GUIDE</small></span></a><p>Clash Verge 是第三方开源客户端，请从可信来源下载安装。</p><div><a href="./windows-clash.html">Windows</a><a href="./shadowrocket-ios.html">iPhone</a><a href="./clash-android.html">Android</a><a href="https://www.lvpn.cc/">官方网站</a><a href="https://www.lvpn.cc/help">帮助中心</a></div></footer>
+</body>
+</html>
