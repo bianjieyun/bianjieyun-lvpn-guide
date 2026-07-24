@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clash Verge 无法连接怎么办？常见问题完整排查｜边界云加速器</title>
+  <meta name="description" content="Clash Verge 订阅正常但无法连接、系统代理无效、节点超时、网页打不开等问题的分层排查步骤。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-verge-troubleshooting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="边界云加速器 · LVPN">
+  <meta property="og:title" content="Clash Verge 无法连接怎么办？常见问题完整排查">
+  <meta property="og:description" content="Clash Verge 订阅正常但无法连接、系统代理无效、节点超时、网页打不开等问题的分层排查步骤。">
+  <meta property="og:url" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-verge-troubleshooting.html">
+  <meta property="og:image" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/brand/lvpn-globe-transparent.png">
+  <link rel="stylesheet" href="./assets/article.css">
+  <link rel="stylesheet" href="./assets/article-enhanced.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Clash Verge 无法连接怎么办？常见问题完整排查","description":"Clash Verge 订阅正常但无法连接、系统代理无效、节点超时、网页打不开等问题的分层排查步骤。","datePublished":"2026-07-24","dateModified":"2026-07-24","author":{"@type":"Organization","name":"边界云加速器 · LVPN"},"publisher":{"@type":"Organization","name":"边界云加速器 · LVPN","logo":{"@type":"ImageObject","url":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png"}},"mainEntityOfPage":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-verge-troubleshooting.html","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/"},{"@type":"ListItem","position":2,"name":"帮助文章","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/articles.html"},{"@type":"ListItem","position":3,"name":"Clash Verge 无法连接怎么办？常见问题完整排查","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-verge-troubleshooting.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"节点有延迟但网页打不开怎么办？","acceptedAnswer":{"@type":"Answer","text":"延迟测试成功只表示某种探测可达，应继续检查系统代理、DNS、规则模式和浏览器扩展。"}},{"@type":"Question","name":"需要关闭杀毒软件吗？","acceptedAnswer":{"@type":"Answer","text":"不建议长期关闭安全软件。应优先查看拦截记录，并只为可信的官方客户端和核心添加最小范围例外。"}}]}]}</script>
+</head>
+<body>
+  <header class="article-header">
+    <a class="article-brand" href="./index.html"><img src="./assets/brand/lvpn-globe-transparent.png" alt=""><span><strong>边界云</strong><small>LVPN GUIDE</small></span></a>
+    <nav><a href="./bianjieyun-windows-client.html">官方客户端</a><a href="./index.html#tutorials">客户端教程</a><a href="./articles.html">帮助文章</a><a class="header-button" href="https://www.lvpn.cc/help">帮助中心</a></nav>
+  </header>
+  <main>
+    <section class="article-hero">
+      <span class="article-kicker">TROUBLESHOOTING · 边界云帮助中心</span>
+      <h1>Clash Verge 无法连接怎么办？常见问题完整排查</h1>
+      <p>排查时不要反复重装。按照“本地网络 → 订阅 → 节点 → 代理开关 → 应用冲突”的顺序，通常更快定位问题。</p>
+    </section>
+    <div class="article-layout">
+      <aside><strong>本文目录</strong><a href="#section-1"><span>01</span>第一步：确认本地网络</a><a href="#section-2"><span>02</span>第二步：更新订阅</a><a href="#section-3"><span>03</span>第三步：更换节点并测速</a><a href="#section-4"><span>04</span>第四步：检查代理设置</a><a href="#section-5"><span>05</span>第五步：处理冲突</a><a href="#section-6"><span>06</span>用对照实验缩小范围</a><a href="#section-7"><span>07</span>按错误表现快速分类</a><a href="#section-8"><span>08</span>DNS 与规则的检查顺序</a><a href="#section-9"><span>09</span>提交工单前准备什么</a><div class="aside-note"><b>安全提示</b><p>订阅链接属于专属凭证，截图和求助时请完整遮盖。</p></div></aside>
+      <article class="article-content">
+        <div class="article-summary"><strong>先看结论</strong><p>Clash Verge 订阅正常但无法连接、系统代理无效、节点超时、网页打不开等问题的分层排查步骤。</p></div>
+        <figure class="article-visual"><img src="./assets/articles/clash-verge-troubleshooting.svg" alt="Clash Verge 无法连接怎么办？常见问题完整排查操作流程图"></figure>
+        <section class="article-block" id="section-1"><span>01</span><div><h2>第一步：确认本地网络</h2><p>先关闭代理并确认普通网站可以访问；切换 Wi‑Fi 或手机热点测试；校准系统时间；暂时退出会修改网络的其他软件。若基础网络本身不可用，客户端无法建立正常连接。</p></div></section><section class="article-block" id="section-2"><span>02</span><div><h2>第二步：更新订阅</h2><p>进入订阅页手动更新配置，确认没有出现 401、403、超时或配置解析错误。套餐到期、流量耗尽、订阅凭证轮换后，旧配置都可能失效。不要把完整订阅地址复制到公开排错页面。</p><figure class="article-visual diagnostic-visual"><img src="./assets/articles/clash-verge-troubleshooting-comparison.svg" alt="Clash Verge 无法连接怎么办？常见问题完整排查状态对照图"></figure></div></section><section class="article-block" id="section-3"><span>03</span><div><h2>第三步：更换节点并测速</h2><p>选择两个不同地区的节点分别测试，不要只依赖单个节点。延迟数字不代表实际吞吐量，但持续超时通常说明该节点当前不可用或本地网络无法连接。优先选择延迟较低且多次测试结果稳定的线路。</p></div></section><section class="article-block" id="section-4"><span>04</span><div><h2>第四步：检查代理设置</h2><p>确认模式选择为规则或全局，并开启系统代理；浏览器若配置了独立代理扩展，应先停用以避免冲突；需要代理的应用如果不遵循系统代理，可尝试客户端提供的虚拟网卡模式，并按提示安装服务。</p></div></section><section class="article-block" id="section-5"><span>05</span><div><h2>第五步：处理冲突</h2><p>退出其他代理、VPN、加速器和抓包工具；检查防火墙是否阻止客户端核心；重启 Clash 核心或客户端；仍无法解决时导出不含订阅凭证的日志片段并提交官方工单。</p></div></section><section class="article-block" id="section-6"><span>06</span><div><h2>用对照实验缩小范围</h2><p>先建立一个已知正常的基线：关闭代理时本地网络正常；开启代理后用两个不同节点测试同一网页；再用同一节点测试两个不同目标。只有单个网页异常，优先考虑规则或目标服务；所有节点都异常，优先检查订阅、核心、权限与本地网络。</p><p>不要一次修改 DNS、模式、端口、TUN 和防火墙。每次只改变一个变量并记录结果，否则即使恢复也难以知道真正原因。</p></div></section><section class="article-block" id="section-7"><span>07</span><div><h2>按错误表现快速分类</h2><p>“订阅无法更新”属于配置获取阶段；“节点全部超时”属于连接建立阶段；“节点有延迟但网页打不开”多与代理开关、DNS 或规则有关；“浏览器正常但软件不通”多与应用不读取系统代理有关；“连接一段时间后变慢”需要比较节点负载、丢包和本地 Wi‑Fi。</p><p>错误代码比“不能用”更有价值。保留错误文本、发生时间和操作步骤，但发布日志或截图前必须清除订阅地址、认证字段和本机个人路径。</p></div></section><section class="article-block" id="section-8"><span>08</span><div><h2>DNS 与规则的检查顺序</h2><p>先更新订阅和规则，再切换规则/全局做对照。如果全局可用而规则不可用，问题可能是域名没有命中正确策略；如果两种模式都不可用，再检查 DNS 请求、系统代理或核心运行状态。</p><p>不要随意复制网上的 DNS 配置覆盖原文件。错误的 fake-ip、IPv6 或覆写配置可能引入新的变量。需要调整时先备份当前配置，并确保能够一键恢复。</p></div></section><section class="article-block" id="section-9"><span>09</span><div><h2>提交工单前准备什么</h2><p>提供 Windows 或 macOS 版本、Clash Verge 版本、核心版本、使用模式、节点地区、本地网络类型、发生时间和已经完成的测试。说明“关闭代理是否正常、换节点是否正常、换热点是否正常”，比单张报错截图更容易定位。</p><p>只截取与错误有关的日志区间。订阅 URL、代理认证、UUID、IP、用户名和本机目录应去敏感；不要上传完整配置文件到公开 Issue。</p></div></section>
+        <section class="article-faq"><span>FAQ</span><div><h2>常见问题</h2><details><summary>节点有延迟但网页打不开怎么办？</summary><p>延迟测试成功只表示某种探测可达，应继续检查系统代理、DNS、规则模式和浏览器扩展。</p></details><details><summary>需要关闭杀毒软件吗？</summary><p>不建议长期关闭安全软件。应优先查看拦截记录，并只为可信的官方客户端和核心添加最小范围例外。</p></details></div></section>
+        <section class="article-related"><h2>继续阅读</h2><div><a href="./bianjieyun-windows-client.html">边界云官方客户端教程 <b>→</b></a><a href="./windows-clash.html">Windows Clash 完整教程 <b>→</b></a><a href="./articles.html">查看全部帮助文章 <b>→</b></a></div></section>
+      </article>
+    </div>
+  </main>
+  <footer><div><strong>边界云加速器 · LVPN</strong><p>认准官方域名：bianjiecloud.com 与 lvpn.cc</p></div><div><a href="https://www.bianjiecloud.com/">边界云官网</a><a href="https://www.lvpn.cc/">LVPN 官网</a><a href="./index.html">返回指南首页</a></div></footer>
+</body>
+</html>

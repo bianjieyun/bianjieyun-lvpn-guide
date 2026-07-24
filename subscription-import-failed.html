@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clash 订阅导入失败、更新失败和订阅过期处理方法｜边界云加速器</title>
+  <meta name="description" content="处理 Clash 订阅链接导入失败、配置解析错误、更新超时、403、套餐到期与凭证更换问题。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bianjieyun.github.io/bianjieyun-lvpn-guide/subscription-import-failed.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="边界云加速器 · LVPN">
+  <meta property="og:title" content="Clash 订阅导入失败、更新失败和订阅过期处理方法">
+  <meta property="og:description" content="处理 Clash 订阅链接导入失败、配置解析错误、更新超时、403、套餐到期与凭证更换问题。">
+  <meta property="og:url" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/subscription-import-failed.html">
+  <meta property="og:image" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/brand/lvpn-globe-transparent.png">
+  <link rel="stylesheet" href="./assets/article.css">
+  <link rel="stylesheet" href="./assets/article-enhanced.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Clash 订阅导入失败、更新失败和订阅过期处理方法","description":"处理 Clash 订阅链接导入失败、配置解析错误、更新超时、403、套餐到期与凭证更换问题。","datePublished":"2026-07-24","dateModified":"2026-07-24","author":{"@type":"Organization","name":"边界云加速器 · LVPN"},"publisher":{"@type":"Organization","name":"边界云加速器 · LVPN","logo":{"@type":"ImageObject","url":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png"}},"mainEntityOfPage":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/subscription-import-failed.html","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/"},{"@type":"ListItem","position":2,"name":"帮助文章","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/articles.html"},{"@type":"ListItem","position":3,"name":"Clash 订阅导入失败、更新失败和订阅过期处理方法","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/subscription-import-failed.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"更新订阅会改变当前节点吗？","acceptedAnswer":{"@type":"Answer","text":"一般会刷新节点和规则，当前选择可能保留，也可能因节点名称变化而回到默认组。"}},{"@type":"Question","name":"旧订阅泄露后只删除客户端够吗？","acceptedAnswer":{"@type":"Answer","text":"不够。应在服务后台轮换凭证，使泄露的旧链接失效。"}}]}]}</script>
+</head>
+<body>
+  <header class="article-header">
+    <a class="article-brand" href="./index.html"><img src="./assets/brand/lvpn-globe-transparent.png" alt=""><span><strong>边界云</strong><small>LVPN GUIDE</small></span></a>
+    <nav><a href="./bianjieyun-windows-client.html">官方客户端</a><a href="./index.html#tutorials">客户端教程</a><a href="./articles.html">帮助文章</a><a class="header-button" href="https://www.lvpn.cc/help">帮助中心</a></nav>
+  </header>
+  <main>
+    <section class="article-hero">
+      <span class="article-kicker">SUBSCRIPTION HELP · 边界云帮助中心</span>
+      <h1>Clash 订阅导入失败、更新失败和订阅过期处理方法</h1>
+      <p>订阅故障通常来自链接复制不完整、套餐状态、凭证变化、网络请求失败或客户端格式不匹配。</p>
+    </section>
+    <div class="article-layout">
+      <aside><strong>本文目录</strong><a href="#section-1"><span>01</span>先检查账户状态</a><a href="#section-2"><span>02</span>重新复制正确格式</a><a href="#section-3"><span>03</span>理解常见错误</a><a href="#section-4"><span>04</span>更新失败的处理顺序</a><a href="#section-5"><span>05</span>何时联系支持</a><a href="#section-6"><span>06</span>订阅从后台到客户端经历什么</a><a href="#section-7"><span>07</span>HTTP 状态与处理方向</a><a href="#section-8"><span>08</span>格式和核心兼容性</a><a href="#section-9"><span>09</span>安全地重新建立订阅</a><div class="aside-note"><b>安全提示</b><p>订阅链接属于专属凭证，截图和求助时请完整遮盖。</p></div></aside>
+      <article class="article-content">
+        <div class="article-summary"><strong>先看结论</strong><p>处理 Clash 订阅链接导入失败、配置解析错误、更新超时、403、套餐到期与凭证更换问题。</p></div>
+        <figure class="article-visual"><img src="./assets/articles/subscription-import-failed.svg" alt="Clash 订阅导入失败、更新失败和订阅过期处理方法操作流程图"></figure>
+        <section class="article-block" id="section-1"><span>01</span><div><h2>先检查账户状态</h2><p>登录官方用户中心确认订阅生效、套餐未到期且仍有可用流量。刚完成支付时可以刷新订单状态；不要仅凭客户端缓存的到期时间判断。</p></div></section><section class="article-block" id="section-2"><span>02</span><div><h2>重新复制正确格式</h2><p>在订阅详情中选择与客户端相符的格式，例如 Clash Meta。完整复制链接，避免前后空格、换行和聊天软件截断。不要通过陌生转换网站处理订阅地址。</p><figure class="article-visual diagnostic-visual"><img src="./assets/articles/subscription-import-failed-comparison.svg" alt="Clash 订阅导入失败、更新失败和订阅过期处理方法状态对照图"></figure></div></section><section class="article-block" id="section-3"><span>03</span><div><h2>理解常见错误</h2><p>401/403 多与凭证或权限有关；404 可能是地址错误；超时常与本地网络或请求路径有关；YAML/配置解析错误通常说明格式不兼容或内容被截断。记录错误代码，但截图前遮盖完整 URL。</p></div></section><section class="article-block" id="section-4"><span>04</span><div><h2>更新失败的处理顺序</h2><p>切换基础网络；在浏览器登录后台重新复制；删除客户端中的旧订阅并新建；确认客户端版本支持当前配置；必要时轮换订阅凭证并重新导入。</p></div></section><section class="article-block" id="section-5"><span>05</span><div><h2>何时联系支持</h2><p>账户正常、链接格式正确且多个网络环境都无法更新时，提交工单。提供客户端名称与版本、操作系统、发生时间和去敏感错误截图，不要在公开渠道发送订阅链接。</p></div></section><section class="article-block" id="section-6"><span>06</span><div><h2>订阅从后台到客户端经历什么</h2><p>客户端通过订阅 URL 请求配置，服务端校验凭证和套餐状态，再返回对应格式的节点与规则，客户端解析后保存为本地配置。错误可能发生在请求、鉴权、返回内容、格式解析或本地写入任一阶段。</p><p>直接判断“节点坏了”往往不准确。若订阅本身未成功更新，客户端显示的可能仍是旧缓存；应先看更新时间和更新日志。</p></div></section><section class="article-block" id="section-7"><span>07</span><div><h2>HTTP 状态与处理方向</h2><p>401 通常表示凭证不被接受；403 表示请求被拒绝或权限不满足；404 多与 URL 路径不正确有关；5xx 表示服务端暂时异常；连接超时则需比较不同网络环境。状态含义仍要结合官方后台和错误正文判断。</p><p>不要把订阅 URL粘贴到在线状态检测网站。需要确认链接是否完整时，可在用户中心重新复制，并直接在受信任客户端中新建订阅。</p></div></section><section class="article-block" id="section-8"><span>08</span><div><h2>格式和核心兼容性</h2><p>Clash Meta、通用订阅、sing-box 与其他客户端的配置结构不同。后台提供多个入口时必须选择对应格式；客户端过旧可能无法识别新字段，第三方覆写脚本也可能破坏原配置。</p><p>排错时先关闭 Merge、Script 和全局覆写，使用干净订阅验证。确认基础订阅可用后，再逐项恢复自己的扩展设置。</p></div></section><section class="article-block" id="section-9"><span>09</span><div><h2>安全地重新建立订阅</h2><p>记录当前常用节点和自定义设置；从官方后台轮换凭证；删除客户端中的旧订阅；新建并粘贴新链接；完成更新后检查节点数量、到期信息和策略组；最后删除剪贴板中的敏感内容。</p><p>多设备用户应逐台更新。只在一台设备删除旧配置并不会让其他设备或已经泄露的链接失效，真正失效依赖后台凭证轮换。</p></div></section>
+        <section class="article-faq"><span>FAQ</span><div><h2>常见问题</h2><details><summary>更新订阅会改变当前节点吗？</summary><p>一般会刷新节点和规则，当前选择可能保留，也可能因节点名称变化而回到默认组。</p></details><details><summary>旧订阅泄露后只删除客户端够吗？</summary><p>不够。应在服务后台轮换凭证，使泄露的旧链接失效。</p></details></div></section>
+        <section class="article-related"><h2>继续阅读</h2><div><a href="./bianjieyun-windows-client.html">边界云官方客户端教程 <b>→</b></a><a href="./windows-clash.html">Windows Clash 完整教程 <b>→</b></a><a href="./articles.html">查看全部帮助文章 <b>→</b></a></div></section>
+      </article>
+    </div>
+  </main>
+  <footer><div><strong>边界云加速器 · LVPN</strong><p>认准官方域名：bianjiecloud.com 与 lvpn.cc</p></div><div><a href="https://www.bianjiecloud.com/">边界云官网</a><a href="https://www.lvpn.cc/">LVPN 官网</a><a href="./index.html">返回指南首页</a></div></footer>
+</body>
+</html>

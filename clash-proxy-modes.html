@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clash 规则模式、全局模式、直连模式有什么区别｜边界云加速器</title>
+  <meta name="description" content="解释 Clash Rule、Global、Direct 三种代理模式的差异、适用场景、流量走向和新手选择建议。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-proxy-modes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="边界云加速器 · LVPN">
+  <meta property="og:title" content="Clash 规则模式、全局模式、直连模式有什么区别">
+  <meta property="og:description" content="解释 Clash Rule、Global、Direct 三种代理模式的差异、适用场景、流量走向和新手选择建议。">
+  <meta property="og:url" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-proxy-modes.html">
+  <meta property="og:image" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/brand/lvpn-globe-transparent.png">
+  <link rel="stylesheet" href="./assets/article.css">
+  <link rel="stylesheet" href="./assets/article-enhanced.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Clash 规则模式、全局模式、直连模式有什么区别","description":"解释 Clash Rule、Global、Direct 三种代理模式的差异、适用场景、流量走向和新手选择建议。","datePublished":"2026-07-24","dateModified":"2026-07-24","author":{"@type":"Organization","name":"边界云加速器 · LVPN"},"publisher":{"@type":"Organization","name":"边界云加速器 · LVPN","logo":{"@type":"ImageObject","url":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png"}},"mainEntityOfPage":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-proxy-modes.html","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/"},{"@type":"ListItem","position":2,"name":"帮助文章","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/articles.html"},{"@type":"ListItem","position":3,"name":"Clash 规则模式、全局模式、直连模式有什么区别","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/clash-proxy-modes.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"规则模式会漏掉需要代理的网站吗？","acceptedAnswer":{"@type":"Answer","text":"配置规则过旧或目标域名变化时可能发生，可先更新订阅，再用全局模式做对照测试。"}},{"@type":"Question","name":"全局模式一定更快吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。全局只改变流量策略，实际速度仍取决于本地网络、节点负载、距离和目标服务。"}}]}]}</script>
+</head>
+<body>
+  <header class="article-header">
+    <a class="article-brand" href="./index.html"><img src="./assets/brand/lvpn-globe-transparent.png" alt=""><span><strong>边界云</strong><small>LVPN GUIDE</small></span></a>
+    <nav><a href="./bianjieyun-windows-client.html">官方客户端</a><a href="./index.html#tutorials">客户端教程</a><a href="./articles.html">帮助文章</a><a class="header-button" href="https://www.lvpn.cc/help">帮助中心</a></nav>
+  </header>
+  <main>
+    <section class="article-hero">
+      <span class="article-kicker">MODE EXPLAINED · 边界云帮助中心</span>
+      <h1>Clash 规则模式、全局模式、直连模式有什么区别</h1>
+      <p>模式决定哪些连接经过节点。选择错误可能造成目标网站打不开、国内网站变慢或不必要地消耗套餐流量。</p>
+    </section>
+    <div class="article-layout">
+      <aside><strong>本文目录</strong><a href="#section-1"><span>01</span>规则模式 Rule</a><a href="#section-2"><span>02</span>全局模式 Global</a><a href="#section-3"><span>03</span>直连模式 Direct</a><a href="#section-4"><span>04</span>如何选择</a><a href="#section-5"><span>05</span>模式与节点是两个概念</a><a href="#section-6"><span>06</span>一个请求是怎样被决定的</a><a href="#section-7"><span>07</span>规则模式的典型误区</a><a href="#section-8"><span>08</span>全局模式适合作为诊断工具</a><a href="#section-9"><span>09</span>直连与彻底断开的区别</a><div class="aside-note"><b>安全提示</b><p>订阅链接属于专属凭证，截图和求助时请完整遮盖。</p></div></aside>
+      <article class="article-content">
+        <div class="article-summary"><strong>先看结论</strong><p>解释 Clash Rule、Global、Direct 三种代理模式的差异、适用场景、流量走向和新手选择建议。</p></div>
+        <figure class="article-visual"><img src="./assets/articles/clash-proxy-modes.svg" alt="Clash 规则模式、全局模式、直连模式有什么区别操作流程图"></figure>
+        <section class="article-block" id="section-1"><span>01</span><div><h2>规则模式 Rule</h2><p>客户端根据配置中的域名、IP 与应用规则决定直连或代理。常用国内服务通常直连，需要跨境访问的目标按规则选择节点。它兼顾速度与流量，是大多数用户的日常推荐模式。</p><figure class="article-visual diagnostic-visual"><img src="./assets/articles/clash-proxy-modes-comparison.svg" alt="Clash 规则模式、全局模式、直连模式有什么区别状态对照图"></figure></div></section><section class="article-block" id="section-2"><span>02</span><div><h2>全局模式 Global</h2><p>大部分连接统一经过所选节点，适合临时排查“规则没有命中”或需要所有兼容应用使用同一出口的场景。全局模式可能让国内服务绕路、增加延迟并消耗更多流量，不建议长期无差别开启。</p></div></section><section class="article-block" id="section-3"><span>03</span><div><h2>直连模式 Direct</h2><p>所有连接绕过节点，等同于暂停代理分流。适合快速确认问题是否由代理引起，也适合暂时恢复本地网络。直连并不是退出客户端，系统代理仍可能保持开启。</p></div></section><section class="article-block" id="section-4"><span>04</span><div><h2>如何选择</h2><p>日常使用选择规则模式；排查某个海外页面时可短暂切换全局；需要完全使用本地网络时选择直连或关闭系统代理。切换模式后刷新页面或重启目标应用，让旧连接重新建立。</p></div></section><section class="article-block" id="section-5"><span>05</span><div><h2>模式与节点是两个概念</h2><p>模式决定哪些流量需要代理，节点决定代理流量从哪里出去。节点延迟低不代表规则一定正确；规则正确也不代表当前节点一定可用。排错时应分别验证。</p></div></section><section class="article-block" id="section-6"><span>06</span><div><h2>一个请求是怎样被决定的</h2><p>应用发出连接后，Clash 根据当前模式、目标域名/IP、规则顺序和策略组选择去向。规则从上到下匹配，命中后通常停止继续判断；未命中的连接由最终规则处理。</p><p>策略组中的“自动选择”或“故障转移”是节点选择机制，不等同于规则模式。模式决定哪些请求交给哪个策略，策略组再决定使用哪个具体节点。</p></div></section><section class="article-block" id="section-7"><span>07</span><div><h2>规则模式的典型误区</h2><p>看到目标网站使用 DIRECT，不一定是客户端坏了，可能是规则明确要求直连；看到同一应用包含直连和代理连接也很正常，因为页面会加载多个域名。诊断时应查看真正失败的域名，而不是只看应用名称。</p><p>自定义规则应尽量具体，并记录添加原因。把大范围域名后缀或整个 IP 段放在规则顶部，可能让其他正常服务走错策略。</p></div></section><section class="article-block" id="section-8"><span>08</span><div><h2>全局模式适合作为诊断工具</h2><p>当某网站在规则模式失败、全局模式成功时，说明节点大概率可用，应继续检查域名规则和 DNS，而不是长期保持全局。全局模式会让更多连接绕路，可能影响本地服务、银行或办公系统。</p><p>测试结束后切回规则模式并重新打开目标应用，因为已经建立的连接不会总是在切换模式后立即迁移。</p></div></section><section class="article-block" id="section-9"><span>09</span><div><h2>直连与彻底断开的区别</h2><p>Direct 模式仍由 Clash 接收连接，只是决定直接访问；关闭系统代理则让遵循系统代理的应用不再把流量发送给 Clash；退出客户端会停止核心和本地端口。三者适用于不同排查目的。</p><p>需要恢复完全本地网络时，最清晰的动作是关闭系统代理或 VPN/TUN 并退出客户端，然后确认 Windows 或 macOS 没有残留代理。</p></div></section>
+        <section class="article-faq"><span>FAQ</span><div><h2>常见问题</h2><details><summary>规则模式会漏掉需要代理的网站吗？</summary><p>配置规则过旧或目标域名变化时可能发生，可先更新订阅，再用全局模式做对照测试。</p></details><details><summary>全局模式一定更快吗？</summary><p>不一定。全局只改变流量策略，实际速度仍取决于本地网络、节点负载、距离和目标服务。</p></details></div></section>
+        <section class="article-related"><h2>继续阅读</h2><div><a href="./bianjieyun-windows-client.html">边界云官方客户端教程 <b>→</b></a><a href="./windows-clash.html">Windows Clash 完整教程 <b>→</b></a><a href="./articles.html">查看全部帮助文章 <b>→</b></a></div></section>
+      </article>
+    </div>
+  </main>
+  <footer><div><strong>边界云加速器 · LVPN</strong><p>认准官方域名：bianjiecloud.com 与 lvpn.cc</p></div><div><a href="https://www.bianjiecloud.com/">边界云官网</a><a href="https://www.lvpn.cc/">LVPN 官网</a><a href="./index.html">返回指南首页</a></div></footer>
+</body>
+</html>

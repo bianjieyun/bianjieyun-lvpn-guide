@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Windows 系统代理已开启但无法访问：解决方法｜边界云加速器</title>
+  <meta name="description" content="Windows 开启系统代理后浏览器或应用仍无法访问时，检查代理端口、WinHTTP、浏览器扩展、DNS 和软件冲突的方法。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bianjieyun.github.io/bianjieyun-lvpn-guide/windows-system-proxy-fix.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="边界云加速器 · LVPN">
+  <meta property="og:title" content="Windows 系统代理已开启但无法访问：解决方法">
+  <meta property="og:description" content="Windows 开启系统代理后浏览器或应用仍无法访问时，检查代理端口、WinHTTP、浏览器扩展、DNS 和软件冲突的方法。">
+  <meta property="og:url" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/windows-system-proxy-fix.html">
+  <meta property="og:image" content="https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/brand/lvpn-globe-transparent.png">
+  <link rel="stylesheet" href="./assets/article.css">
+  <link rel="stylesheet" href="./assets/article-enhanced.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Windows 系统代理已开启但无法访问：解决方法","description":"Windows 开启系统代理后浏览器或应用仍无法访问时，检查代理端口、WinHTTP、浏览器扩展、DNS 和软件冲突的方法。","datePublished":"2026-07-24","dateModified":"2026-07-24","author":{"@type":"Organization","name":"边界云加速器 · LVPN"},"publisher":{"@type":"Organization","name":"边界云加速器 · LVPN","logo":{"@type":"ImageObject","url":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/assets/brand/lvpn-logo.png"}},"mainEntityOfPage":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/windows-system-proxy-fix.html","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/"},{"@type":"ListItem","position":2,"name":"帮助文章","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/articles.html"},{"@type":"ListItem","position":3,"name":"Windows 系统代理已开启但无法访问：解决方法","item":"https://bianjieyun.github.io/bianjieyun-lvpn-guide/windows-system-proxy-fix.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么浏览器可以、某个软件不行？","acceptedAnswer":{"@type":"Answer","text":"该软件可能不读取 Windows 系统代理，需要在软件内配置代理或使用客户端的虚拟网卡模式。"}},{"@type":"Question","name":"系统代理关闭后仍然异常怎么办？","acceptedAnswer":{"@type":"Answer","text":"彻底退出客户端并检查 Windows 代理页面是否仍有手动地址；重启浏览器或电脑后再测试。"}}]}]}</script>
+</head>
+<body>
+  <header class="article-header">
+    <a class="article-brand" href="./index.html"><img src="./assets/brand/lvpn-globe-transparent.png" alt=""><span><strong>边界云</strong><small>LVPN GUIDE</small></span></a>
+    <nav><a href="./bianjieyun-windows-client.html">官方客户端</a><a href="./index.html#tutorials">客户端教程</a><a href="./articles.html">帮助文章</a><a class="header-button" href="https://www.lvpn.cc/help">帮助中心</a></nav>
+  </header>
+  <main>
+    <section class="article-hero">
+      <span class="article-kicker">WINDOWS NETWORK · 边界云帮助中心</span>
+      <h1>Windows 系统代理已开启但无法访问：解决方法</h1>
+      <p>“系统代理已开启”只代表 Windows 写入了代理设置，还需要客户端核心正常运行、端口监听成功，并且应用愿意使用系统代理。</p>
+    </section>
+    <div class="article-layout">
+      <aside><strong>本文目录</strong><a href="#section-1"><span>01</span>确认客户端核心正在运行</a><a href="#section-2"><span>02</span>检查代理端口</a><a href="#section-3"><span>03</span>浏览器与应用差异</a><a href="#section-4"><span>04</span>清除冲突配置</a><a href="#section-5"><span>05</span>仍然无效时</a><a href="#section-6"><span>06</span>系统代理的实际工作链路</a><a href="#section-7"><span>07</span>端口占用与残留代理</a><a href="#section-8"><span>08</span>命令行与商店应用为什么不同</a><a href="#section-9"><span>09</span>恢复网络的安全步骤</a><div class="aside-note"><b>安全提示</b><p>订阅链接属于专属凭证，截图和求助时请完整遮盖。</p></div></aside>
+      <article class="article-content">
+        <div class="article-summary"><strong>先看结论</strong><p>Windows 开启系统代理后浏览器或应用仍无法访问时，检查代理端口、WinHTTP、浏览器扩展、DNS 和软件冲突的方法。</p></div>
+        <figure class="article-visual"><img src="./assets/articles/windows-system-proxy-fix.svg" alt="Windows 系统代理已开启但无法访问：解决方法操作流程图"></figure>
+        <section class="article-block" id="section-1"><span>01</span><div><h2>确认客户端核心正在运行</h2><p>查看客户端首页是否显示运行中或已连接，确认当前节点不是 DIRECT 或失效节点。尝试重启核心并观察是否出现端口占用、配置加载失败等提示。</p></div></section><section class="article-block" id="section-2"><span>02</span><div><h2>检查代理端口</h2><p>客户端设置中的 HTTP/Mixed 端口必须与 Windows 代理设置一致。不要随意使用被其他软件占用的端口。修改端口后应重新开启系统代理，使设置同步更新。</p><figure class="article-visual diagnostic-visual"><img src="./assets/articles/windows-system-proxy-fix-comparison.svg" alt="Windows 系统代理已开启但无法访问：解决方法状态对照图"></figure></div></section><section class="article-block" id="section-3"><span>03</span><div><h2>浏览器与应用差异</h2><p>Edge 和 Chrome 通常跟随 Windows 系统代理；Firefox 可能使用独立网络设置；部分游戏、商店应用和命令行工具不会自动使用系统代理。先用跟随系统代理的浏览器验证，再针对特定应用配置。</p></div></section><section class="article-block" id="section-4"><span>04</span><div><h2>清除冲突配置</h2><p>停用浏览器代理扩展，退出其他 VPN 或代理软件；在 Windows 设置中关闭手动代理后，再由客户端重新开启；必要时重启电脑以释放残留端口和网络服务。</p></div></section><section class="article-block" id="section-5"><span>05</span><div><h2>仍然无效时</h2><p>切换规则/全局模式、更换节点、刷新 DNS，并用手机热点排除本地路由器限制。若虚拟网卡模式可用而系统代理不可用，问题多半位于应用代理支持或 Windows 代理配置。</p></div></section><section class="article-block" id="section-6"><span>06</span><div><h2>系统代理的实际工作链路</h2><p>应用先决定是否读取 Windows 代理设置，然后把请求发往本机监听端口，客户端核心再依据规则选择直连或节点。任何一环断开，都会出现“开关已开启但没有效果”。</p><p>因此排查要同时确认三件事：Windows 中的代理地址和端口正确；对应端口确实由当前客户端监听；目标应用没有使用自己的代理、VPN 或网络栈绕过系统设置。</p></div></section><section class="article-block" id="section-7"><span>07</span><div><h2>端口占用与残留代理</h2><p>客户端异常退出后，Windows 设置可能仍保留 127.0.0.1 加端口，但实际没有程序监听，所有遵循系统代理的应用都会失败。重新启动客户端并重新切换系统代理，或先关闭 Windows 手动代理再恢复。</p><p>如果日志提示端口占用，不要随机结束系统进程。先退出其他代理、调试代理和旧版客户端；将当前客户端端口修改为未占用值，并让客户端重新写入系统设置。</p></div></section><section class="article-block" id="section-8"><span>08</span><div><h2>命令行与商店应用为什么不同</h2><p>浏览器通常跟随系统代理，而 PowerShell、Git、包管理器和部分桌面软件可能使用环境变量或应用内代理。Microsoft Store 和某些 UWP 应用还可能受回环限制影响。先确认浏览器链路正常，再阅读目标软件的官方代理设置说明。</p><p>不要为了让一个应用联网而永久设置全局环境变量。临时测试完成后应恢复，避免开发工具在客户端关闭时仍指向失效端口。</p></div></section><section class="article-block" id="section-9"><span>09</span><div><h2>恢复网络的安全步骤</h2><p>如果代理设置混乱，依次退出客户端、关闭 Windows 手动代理、停用浏览器代理扩展、重新打开客户端并启用系统代理。仍无效时重启电脑，而不是立即执行来源不明的网络重置脚本。</p><p>重置 Winsock、修改注册表或删除网络适配器属于更高风险操作，只应在确认普通方法无效、已创建还原点并了解恢复方式后进行。</p></div></section>
+        <section class="article-faq"><span>FAQ</span><div><h2>常见问题</h2><details><summary>为什么浏览器可以、某个软件不行？</summary><p>该软件可能不读取 Windows 系统代理，需要在软件内配置代理或使用客户端的虚拟网卡模式。</p></details><details><summary>系统代理关闭后仍然异常怎么办？</summary><p>彻底退出客户端并检查 Windows 代理页面是否仍有手动地址；重启浏览器或电脑后再测试。</p></details></div></section>
+        <section class="article-related"><h2>继续阅读</h2><div><a href="./bianjieyun-windows-client.html">边界云官方客户端教程 <b>→</b></a><a href="./windows-clash.html">Windows Clash 完整教程 <b>→</b></a><a href="./articles.html">查看全部帮助文章 <b>→</b></a></div></section>
+      </article>
+    </div>
+  </main>
+  <footer><div><strong>边界云加速器 · LVPN</strong><p>认准官方域名：bianjiecloud.com 与 lvpn.cc</p></div><div><a href="https://www.bianjiecloud.com/">边界云官网</a><a href="https://www.lvpn.cc/">LVPN 官网</a><a href="./index.html">返回指南首页</a></div></footer>
+</body>
+</html>
