@@ -4,7 +4,7 @@
 
 ## 官方网站
 
-- [边界云官网](https://www.bianjiecloud.com/)
+- [边界云官网](https://www.bianjiehub.com/)
 - [LVPN 官网](https://www.lvpn.cc/)
 
 请认准以上两个官方域名，谨防相似域名和非官方页面。
